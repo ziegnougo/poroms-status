@@ -1,1 +1,1 @@
-{"checks":[]}
+{"checks":[{"checkedAt":"2026-12-07T22:30:53.066Z","results":[{"id":"site","state":"up","ms":613},{"id":"app","state":"up","ms":568},{"id":"api","state":"up","ms":948},{"id":"admin","state":"up","ms":749}]}]}
