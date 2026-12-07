@@ -1,0 +1,30 @@
+name: Sondes POROMS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2/5 * * * *'
+
+concurrency:
+  group: poroms-status-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: monitor-data
+          path: publication
+      - name: Publier les mesures sur la branche dédiée
+        run: |
+          set -euo pipefail
+          node monitor/check.mjs publication/status.json
+          git -C publication add status.json
+          git -C publication -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Record public availability"
+          git -C publication push origin HEAD:monitor-data

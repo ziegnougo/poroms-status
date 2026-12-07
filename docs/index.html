@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="État des services POROMS et disponibilité observée au cours des dernières 24 heures.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>État des services | POROMS</title>
+  <link rel="icon" href="./logo.png">
+  <link rel="stylesheet" href="./status.css">
+  <script type="module" src="./status.js"></script>
+</head>
+<body>
+  <header class="wrap header">
+    <a class="brand" href="https://poroms.ci/" aria-label="Site POROMS"><img src="./logo.png" alt="POROMS"></a>
+    <a class="main-link" href="https://poroms.ci/">Retour à POROMS <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="summary" id="summary" data-state="unknown">
+      <h1>État des services</h1>
+      <div class="summary-row" role="status">
+        <div><p class="result" id="result">Chargement des mesures…</p><p class="description" id="checked"></p></div>
+        <div class="beacon" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+    <section aria-labelledby="availability">
+      <div class="section-head">
+        <div><h2 id="availability">Disponibilité</h2><p>Dernières 24 heures · Les barres sans mesure sont en gris.</p></div>
+        <button type="button" id="refresh">Actualiser</button>
+      </div>
+      <div id="services" class="services"></div>
+      <noscript><p>Activez JavaScript pour consulter les mesures de disponibilité.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>POROMS · État public</span><span>Heure d’Abidjan (UTC)</span></footer>
+</body>
+</html>
